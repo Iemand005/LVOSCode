@@ -1,4 +1,4 @@
-# LVOS
+# VulpOS
 
 An open source operating system that can run in VSCode.
 
@@ -8,7 +8,7 @@ Works in any version of VSCode (1.0.0 and up) but published build requires 1.14 
 
 1. Install the extension
 2. Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> (or <kbd>F1</kbd>)
-3. Type `Open LVOS`
+3. Type `Open VulpOS`
 
 ## Features
 

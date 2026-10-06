@@ -5,13 +5,13 @@ import * as vscode from 'vscode';
 export function activate(context: vscode.ExtensionContext) {
 
 	const disposable = vscode.commands.registerCommand('lvos.open', () => {
-		openLVOS(context);
+		openVulpOS(context);
 	});
 
 	context.subscriptions.push(disposable);
 }
 
-function openLVOS(context: vscode.ExtensionContext) {
+function openVulpOS(context: vscode.ExtensionContext) {
 	const windowApi = vscode.window as any;
 	if (typeof windowApi.createWebviewPanel === 'function') {
 		openWebviewPanel(context);
@@ -26,8 +26,8 @@ function previewHtmlPath(context: vscode.ExtensionContext): string {
 
 function openWebviewPanel(context: vscode.ExtensionContext) {
 	const panel = (vscode.window as any).createWebviewPanel(
-		'LVOSWebView',
-		'LVOS',
+		'VulpOSWebView',
+		'VulpOS',
 		vscode.ViewColumn.One,
 		{
 			enableScripts: true
@@ -55,7 +55,7 @@ function openExternal() {
 	).then(
 		undefined,
 		(err) => vscode.window.showErrorMessage(
-			`LVOS: could not open LVOS (needs VS Code 1.0+). ${err.message || err}`)
+			`VulpOS: could not open VulpOS (needs VS Code 1.0+). ${err.message || err}`)
 	);
 }
 

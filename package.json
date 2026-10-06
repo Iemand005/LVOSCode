@@ -1,6 +1,6 @@
 {
-  "name": "LVOS",
-  "displayName": "LVOS",
+  "name": "VulpOS",
+  "displayName": "VulpOS",
   "publisher": "Lasse",
   "description": "Lightweight Virtual Operating System",
   "version": "0.0.3",
@@ -22,7 +22,7 @@
     "commands": [
       {
         "command": "lvos.open",
-        "title": "Open LVOS"
+        "title": "Open VulpOS"
       }
     ]
   },
