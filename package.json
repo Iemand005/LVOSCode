@@ -3,7 +3,8 @@
   "displayName": "VulpOS",
   "publisher": "Lasse",
   "description": "Lightweight Virtual Operating System",
-  "version": "0.0.3",
+  "icon": "images/icon-128.png",
+  "version": "0.0.4",
   "engines": {
     "vscode": "^1.14.0"
   },
