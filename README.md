@@ -12,14 +12,14 @@ Works in any version of VSCode (1.0.0 and up) but published build requires 1.14 
 
 ## Features
 
-Apps and games
-Music app with audio visualizations
-File manager
-Multiple desktops
-Dynamic wallpapers
-App installation support
-Themes
-Much more!
+- Apps and games
+- Music app with audio visualizations
+- File manager
+- Multiple desktops
+- Dynamic wallpapers
+- App installation support
+- Themes
+- Much more!
 
 ## Release Notes
 
