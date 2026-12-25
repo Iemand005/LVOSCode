@@ -8,10 +8,17 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 - Initial release
 
-## [0.0.1]
+## [0.0.3]
 
-- 
+- Renamed to VulpOS
 
 ## [0.0.4]
 
-- 
+- Added logo
+- Changed display name to Vulp OS
+
+## [0.0.5]
+
+- Replaced GitHub distribution URL with a Cloudflare hosted, for performance packaged build
+- Changed display name to VulpOS for consistency
+ 
