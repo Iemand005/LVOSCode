@@ -29,7 +29,7 @@ suite('Extension Test Suite', () => {
 			const previewPath = path.resolve(__dirname, '..', '..', '..', 'preview', 'lvos-preview.html');
 			assert.ok(fs.existsSync(previewPath), 'extension preview file should exist');
 			assert.ok(
-				fs.readFileSync(previewPath, 'utf8').indexOf('https://iemand005.github.io/LVOS') !== -1,
+				fs.readFileSync(previewPath, 'utf8').indexOf('https://vulpos.pages.dev/') !== -1,
 				'preview html should contain the VulpOS page iframe');
 			assert.ok(
 				!fs.existsSync(path.join(os.tmpdir(), 'lvos-preview.html')),

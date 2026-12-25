@@ -51,7 +51,7 @@ function openPreviewHtml(context: vscode.ExtensionContext) {
 function openExternal() {
 	vscode.commands.executeCommand(
 		'vscode.open',
-		vscode.Uri.parse('https://iemand005.github.io/LVOS')
+		vscode.Uri.parse('https://vulpos.pages.dev/')
 	).then(
 		undefined,
 		(err) => vscode.window.showErrorMessage(
