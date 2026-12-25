@@ -4,6 +4,7 @@ out/**
 node_modules/**
 src/**
 .gitignore
+.gitmodules
 .yarnrc
 webpack.config.js
 vsc-extension-quickstart.md
@@ -12,3 +13,17 @@ vsc-extension-quickstart.md
 **/*.map
 **/*.ts
 **/.vscode-test.*
+*.vsix
+*.log
+debug.log
+
+# Bundle only the minimal offline fallback from LVOS-dist/modern.
+# Exclude the rest of LVOS-dist, then carve out dev/AIOneWeb/compressed/manifest files.
+LVOS-dist/**
+!LVOS-dist/modern/**
+LVOS-dist/modern/dev/**
+LVOS-dist/modern/**/AIOneWeb/**
+LVOS-dist/modern/**/*.br
+LVOS-dist/modern/**/*.gz
+LVOS-dist/modern/manifest.json
+LVOS-dist/modern/manifest-mobile.json
