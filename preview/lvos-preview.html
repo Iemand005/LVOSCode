@@ -23,15 +23,21 @@
 		(function () {
 			var remote = 'https://vulpos.pages.dev/';
 			// Offline fallback for legacy previewHtml hosts that can load local files.
-			var local = '../LVOS-dist/modern/index.html';
+			// Prefer the prepared offline bundle (packaged) then the source dist (dev).
+			var localCandidates = ['../offline/modern/index.html', '../LVOS-dist/modern/index.html'];
 			var frame = document.getElementById('frame');
 			function showRemote() { frame.src = remote; }
-			function showLocal() { frame.src = local; }
-			if (!navigator.onLine) { showLocal(); return; }
+			function showLocal(index) {
+				var i = typeof index === 'number' ? index : 0;
+				if (i >= localCandidates.length) { showRemote(); return; }
+				frame.onerror = function () { showLocal(i + 1); };
+				frame.src = localCandidates[i];
+			}
+			if (!navigator.onLine) { showLocal(0); return; }
 			var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
 			var timer = setTimeout(function () {
 				if (ctrl) { try { ctrl.abort(); } catch (e) {} }
-				showLocal();
+				showLocal(0);
 			}, 2500);
 			var opts = { mode: 'no-cors', cache: 'no-store' };
 			if (ctrl) { opts.signal = ctrl.signal; }
@@ -40,7 +46,7 @@
 				showRemote();
 			}).catch(function () {
 				clearTimeout(timer);
-				showLocal();
+				showLocal(0);
 			});
 		})();
 	</script>

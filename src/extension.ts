@@ -23,6 +23,10 @@ function openVulpOS(context: vscode.ExtensionContext) {
 }
 
 function modernIndexPath(context: vscode.ExtensionContext): string {
+	const offline = path.join(context.extensionPath, 'offline', 'modern', 'index.html');
+	if (fs.existsSync(offline)) {
+		return offline;
+	}
 	return path.join(context.extensionPath, 'LVOS-dist', 'modern', 'index.html');
 }
 
@@ -39,7 +43,7 @@ function toWebviewUri(panel: any, fileUri: vscode.Uri): vscode.Uri {
 
 function openWebviewPanel(context: vscode.ExtensionContext) {
 	const localIndex = vscode.Uri.file(modernIndexPath(context));
-	const localRoot = vscode.Uri.file(path.join(context.extensionPath, 'LVOS-dist', 'modern'));
+	const localRoot = vscode.Uri.file(path.dirname(localIndex.fsPath));
 
 	const panel = (vscode.window as any).createWebviewPanel(
 		'VulpOSWebView',
@@ -63,7 +67,7 @@ function getWebviewHtml(localUrl: string): string {
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src https: http: vscode-resource: vscode-webview-resource:; script-src 'unsafe-inline'; style-src 'unsafe-inline';">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src https: http: vscode-resource: vscode-webview-resource:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https: http:;">
 	<title>VulpOS</title>
 	<style>
 		html, body { display: flex; }
@@ -79,7 +83,7 @@ function getWebviewHtml(localUrl: string): string {
 			var frame = document.getElementById('frame');
 			function showRemote() { frame.src = remote; }
 			function showLocal() { frame.src = local; }
-			if (!navigator.onLine) { showLocal(); return; }
+			if (typeof navigator !== 'undefined' && navigator.onLine === false) { showLocal(); return; }
 			var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
 			var timer = setTimeout(function () {
 				if (ctrl) { try { ctrl.abort(); } catch (e) {} }

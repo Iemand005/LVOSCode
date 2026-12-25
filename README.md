@@ -21,6 +21,16 @@ Works in any version of VSCode (1.0.0 and up) but published build requires 1.14 
 - Themes
 - Much more!
 
+## Offline fallback bundle
+
+The extension prefers loading VulpOS from `https://vulpos.pages.dev/` when internet is available.
+
+For offline use, it falls back to a minimal bundled copy prepared from `LVOS-dist/modern` (excluding `dev/`, `AIOneWeb/`, manifests, and `.br`/`.gz` files). To refresh that bundle locally:
+
+```bash
+npm run prepare-offline
+```
+
 ## Release Notes
 
 Users appreciate release notes as you update your extension.
