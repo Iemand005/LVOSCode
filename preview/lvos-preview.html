@@ -13,10 +13,36 @@
 			height: 100%;
 			margin: 0;
 			padding: 0;
+			border: 0;
 		}
 	</style>
 </head>
 <body>
-	<iframe src="https://vulpos.pages.dev/" frameborder="0"></iframe>
+	<iframe id="frame" title="VulpOS"></iframe>
+	<script>
+		(function () {
+			var remote = 'https://vulpos.pages.dev/';
+			// Offline fallback for legacy previewHtml hosts that can load local files.
+			var local = '../LVOS-dist/modern/index.html';
+			var frame = document.getElementById('frame');
+			function showRemote() { frame.src = remote; }
+			function showLocal() { frame.src = local; }
+			if (!navigator.onLine) { showLocal(); return; }
+			var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+			var timer = setTimeout(function () {
+				if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+				showLocal();
+			}, 2500);
+			var opts = { mode: 'no-cors', cache: 'no-store' };
+			if (ctrl) { opts.signal = ctrl.signal; }
+			fetch(remote, opts).then(function () {
+				clearTimeout(timer);
+				showRemote();
+			}).catch(function () {
+				clearTimeout(timer);
+				showLocal();
+			});
+		})();
+	</script>
 </body>
 </html>
