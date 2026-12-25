@@ -18,7 +18,6 @@ vsc-extension-quickstart.md
 debug.log
 
 # Bundle only the minimal offline fallback from LVOS-dist/modern.
-# Exclude the rest of LVOS-dist, then carve out dev/AIOneWeb/compressed/manifest files.
 LVOS-dist/**
 !LVOS-dist/modern/**
 LVOS-dist/modern/dev/**

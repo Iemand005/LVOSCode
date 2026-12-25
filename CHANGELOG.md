@@ -21,4 +21,5 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 - Replaced GitHub distribution URL with a Cloudflare hosted, for performance packaged build
 - Changed display name to VulpOS for consistency
- 
+- Added fallback based on the modern dist compile
+- Most up to date version will be loaded when internet is available
